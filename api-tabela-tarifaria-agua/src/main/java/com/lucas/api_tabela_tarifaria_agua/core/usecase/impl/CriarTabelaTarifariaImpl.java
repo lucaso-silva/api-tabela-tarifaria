@@ -4,7 +4,7 @@ import com.lucas.api_tabela_tarifaria_agua.core.domain.CategoriaConsumidor;
 import com.lucas.api_tabela_tarifaria_agua.core.domain.FaixaConsumo;
 import com.lucas.api_tabela_tarifaria_agua.core.domain.TabelaTarifaria;
 import com.lucas.api_tabela_tarifaria_agua.core.domain.TipoConsumidor;
-import com.lucas.api_tabela_tarifaria_agua.core.dto.CategoriasDto;
+import com.lucas.api_tabela_tarifaria_agua.core.dto.CategoriaDto;
 import com.lucas.api_tabela_tarifaria_agua.core.dto.CriarTabelaInput;
 import com.lucas.api_tabela_tarifaria_agua.core.dto.CriarTabelaOutput;
 import com.lucas.api_tabela_tarifaria_agua.core.dto.FaixaConsumoDto;
@@ -25,7 +25,7 @@ import java.util.stream.Collectors;
 @Service
 @Transactional
 public class CriarTabelaTarifariaImpl implements CriarTabelaTarifaria {
-    private TabelaTarifariaGateway tabelaTarifariaGateway;
+    private final TabelaTarifariaGateway tabelaTarifariaGateway;
 
 
     @Override
@@ -68,13 +68,13 @@ public class CriarTabelaTarifariaImpl implements CriarTabelaTarifaria {
         return CriarTabelaOutput.from(saved);
     }
 
-    private void validateCategoriasDto(List<CategoriasDto> categoriasDto){
+    private void validateCategoriasDto(List<CategoriaDto> categoriasDto){
         if (categoriasDto.size() != TipoConsumidor.values().length) {
             throw new InvalidDataException("A lista de categorias deve conter todos os tipos de consumidor");
         }
 
         var tiposPresentes = categoriasDto.stream()
-                .map(CategoriasDto::tipoConsumidor)
+                .map(CategoriaDto::tipoConsumidor)
                 .collect(Collectors.toSet());
 
         var todosTipos = Set.of(TipoConsumidor.values());

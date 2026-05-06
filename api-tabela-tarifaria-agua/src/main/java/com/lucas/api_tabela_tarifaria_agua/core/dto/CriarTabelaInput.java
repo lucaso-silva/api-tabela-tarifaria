@@ -18,5 +18,5 @@ public record CriarTabelaInput(@NotBlank(message = "Nome da Tabela deve ser info
                                LocalDateTime dataFim,
                                @Valid
                                @NotEmpty
-                               List<CategoriasDto> categorias){
+                               List<CategoriaDto> categorias){
 }

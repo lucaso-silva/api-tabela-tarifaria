@@ -82,4 +82,11 @@ public class TabelaTarifaria {
 
         this.categorias.remove(categoriaConsumidor);
     }
+
+    public void desativar() {
+        if(!this.tabelaAtiva){
+            throw new DomainException("Tabela Tarifária já está inativa.");
+        }
+        this.tabelaAtiva = false;
+    }
 }
