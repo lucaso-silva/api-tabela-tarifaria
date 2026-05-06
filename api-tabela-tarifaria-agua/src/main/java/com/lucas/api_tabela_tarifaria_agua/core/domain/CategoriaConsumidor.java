@@ -12,9 +12,16 @@ public class CategoriaConsumidor {
     TipoConsumidor tipoConsumidor;
     List<FaixaConsumo> faixasConsumo;
 
-    public CategoriaConsumidor(TipoConsumidor tipoConsumidor){
+    private CategoriaConsumidor(TipoConsumidor tipoConsumidor){
         setTipoConsumidor(tipoConsumidor);
         this.faixasConsumo = new ArrayList<>();
+    }
+
+    public static CategoriaConsumidor novaCategoria(TipoConsumidor tipoConsumidor, List<FaixaConsumo> novasFaixasConsumo){
+        var novaCategoria = new CategoriaConsumidor(tipoConsumidor);
+        novasFaixasConsumo.forEach(novaCategoria::addFaixaConsumo);
+
+        return novaCategoria;
     }
 
     private void setTipoConsumidor(TipoConsumidor tipoConsumidor) {

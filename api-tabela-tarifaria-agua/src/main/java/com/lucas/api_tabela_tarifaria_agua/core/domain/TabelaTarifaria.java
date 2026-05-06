@@ -17,14 +17,21 @@ public class TabelaTarifaria {
     boolean tabelaAtiva;
     List<CategoriaConsumidor> categorias;
 
-    public TabelaTarifaria(String nome, LocalDateTime dataInicio, LocalDateTime dataFim, boolean tabelaAtiva) {
+    private TabelaTarifaria(String nome, LocalDateTime dataInicio, LocalDateTime dataFim, boolean tabelaAtiva) {
         id = null;
         setNome(nome);
         this.dataCriacao = null;
         setDataInicio(dataInicio);
         setDataFim(dataFim);
         setTabelaAtiva(tabelaAtiva);
-        categorias = new ArrayList<>();
+        this.categorias = new ArrayList<>();
+    }
+
+    public static TabelaTarifaria novaTabela(String nome, LocalDateTime dataInicio, LocalDateTime dataFim, boolean tabelaAtiva, List<CategoriaConsumidor> categorias){
+        var novaTabela = new TabelaTarifaria(nome, dataInicio, dataFim, tabelaAtiva);
+        categorias.forEach(novaTabela::addCategoriaConsumidor);
+
+        return novaTabela;
     }
 
     private void setNome(String nome) {
@@ -33,13 +40,6 @@ public class TabelaTarifaria {
         }
         this.nome = nome;
     }
-
-//    private void setDataCriacao(LocalDateTime dataCriacao) {
-//        if(dataCriacao == null || dataCriacao.isAfter(LocalDateTime.now())) {
-//            throw new DomainException("Data de criação deve ser menor ou igual a data atual.");
-//        }
-//        this.dataCriacao = dataCriacao;
-//    }
 
     private void setDataInicio(LocalDateTime dataInicio) {
         if(dataInicio == null){
