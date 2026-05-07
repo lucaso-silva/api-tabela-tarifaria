@@ -11,4 +11,6 @@ public interface TabelaTarifariaGateway {
     List<TabelaTarifaria> listAll();
 
     Optional<TabelaTarifaria> findById(Long id);
+
+    Optional<TabelaTarifaria> findActive();
 }

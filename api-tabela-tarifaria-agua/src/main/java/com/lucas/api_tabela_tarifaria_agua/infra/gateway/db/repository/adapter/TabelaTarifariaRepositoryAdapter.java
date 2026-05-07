@@ -35,4 +35,12 @@ public class TabelaTarifariaRepositoryAdapter implements TabelaTarifariaGateway 
         return tabelaTarifariaRepository.findById(id)
                 .map(mapper::toDomain);
     }
+
+    @Override
+    public Optional<TabelaTarifaria> findActive() {
+        return tabelaTarifariaRepository.findFirstByTabelaAtivaTrueOrderByDataInicioDesc()
+                .map(mapper::toDomain);
+    }
+
+
 }
