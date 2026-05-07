@@ -7,10 +7,10 @@
 
     @Getter
     public class FaixaConsumo {
-        Long id;
-        Integer faixaInicio;
-        Integer faixaFim;
-        BigDecimal valor;
+        private Long id;
+        private Integer faixaInicio;
+        private Integer faixaFim;
+        private BigDecimal valor;
 
         public FaixaConsumo(Integer faixaInicio, Integer faixaFim, BigDecimal valor) {
             if(faixaFim != null && faixaInicio >= faixaFim) {
@@ -19,6 +19,11 @@
             setFaixaInicio(faixaInicio);
             setFaixaFim(faixaFim);
             setValor(valor);
+        }
+
+        public FaixaConsumo(Long id, Integer faixaInicio, Integer faixaFim, BigDecimal valor) {
+            this(faixaInicio, faixaFim, valor);
+            this.id = id;
         }
 
         private void setFaixaInicio(Integer faixaInicio) {

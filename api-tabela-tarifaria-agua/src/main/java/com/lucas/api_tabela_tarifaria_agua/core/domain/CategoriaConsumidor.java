@@ -8,13 +8,19 @@ import java.util.List;
 
 @Getter
 public class CategoriaConsumidor {
-    Long id;
-    TipoConsumidor tipoConsumidor;
-    List<FaixaConsumo> faixasConsumo;
+    private Long id;
+    private TipoConsumidor tipoConsumidor;
+    private List<FaixaConsumo> faixasConsumo;
 
     private CategoriaConsumidor(TipoConsumidor tipoConsumidor){
         setTipoConsumidor(tipoConsumidor);
         this.faixasConsumo = new ArrayList<>();
+    }
+
+    private CategoriaConsumidor(Long id, TipoConsumidor tipoConsumidor, List<FaixaConsumo> faixasConsumo) {
+        this(tipoConsumidor);
+        this.id = id;
+        this.faixasConsumo = new ArrayList<>(faixasConsumo);
     }
 
     public static CategoriaConsumidor novaCategoria(TipoConsumidor tipoConsumidor, List<FaixaConsumo> novasFaixasConsumo){
@@ -22,6 +28,10 @@ public class CategoriaConsumidor {
         novasFaixasConsumo.forEach(novaCategoria::addFaixaConsumo);
 
         return novaCategoria;
+    }
+
+    public static CategoriaConsumidor restore(Long id, TipoConsumidor tipoConsumidor, List<FaixaConsumo> faixasConsumo) {
+        return new CategoriaConsumidor(id, tipoConsumidor, faixasConsumo);
     }
 
     private void setTipoConsumidor(TipoConsumidor tipoConsumidor) {
@@ -34,9 +44,6 @@ public class CategoriaConsumidor {
     public void addFaixaConsumo(FaixaConsumo novaFaixaConsumo) {
         if(novaFaixaConsumo == null) {
             throw new DomainException("Faixa de consumo nao pode ser null");
-        }
-        if(this.faixasConsumo.contains(novaFaixaConsumo)) {
-            throw new DomainException("Faixa de consumo ja existente");
         }
 
         faixasConsumo.forEach(faixa -> {

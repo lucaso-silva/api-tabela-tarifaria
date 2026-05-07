@@ -9,13 +9,13 @@ import java.util.List;
 
 @Getter
 public class TabelaTarifaria {
-    Long id;
-    String nome;
-    LocalDateTime dataCriacao;
-    LocalDateTime dataInicio;
-    LocalDateTime dataFim;
-    boolean tabelaAtiva;
-    List<CategoriaConsumidor> categorias;
+    private Long id;
+    private String nome;
+    private LocalDateTime dataCriacao;
+    private LocalDateTime dataInicio;
+    private LocalDateTime dataFim;
+    private boolean tabelaAtiva;
+    private List<CategoriaConsumidor> categorias;
 
     private TabelaTarifaria(String nome, LocalDateTime dataInicio, LocalDateTime dataFim, boolean tabelaAtiva) {
         id = null;
@@ -27,11 +27,22 @@ public class TabelaTarifaria {
         this.categorias = new ArrayList<>();
     }
 
+    private TabelaTarifaria(Long id, String nome, LocalDateTime dataCriacao, LocalDateTime dataInicio, LocalDateTime dataFim, boolean tabelaAtiva, List<CategoriaConsumidor> categorias) {
+        this(nome, dataInicio, dataFim, tabelaAtiva);
+        this.id = id;
+        this.dataCriacao = dataCriacao;
+        this.categorias = new ArrayList<>(categorias);
+    }
+
     public static TabelaTarifaria novaTabela(String nome, LocalDateTime dataInicio, LocalDateTime dataFim, boolean tabelaAtiva, List<CategoriaConsumidor> categorias){
         var novaTabela = new TabelaTarifaria(nome, dataInicio, dataFim, tabelaAtiva);
         categorias.forEach(novaTabela::addCategoriaConsumidor);
 
         return novaTabela;
+    }
+
+    public static TabelaTarifaria restore(Long id, String nome, LocalDateTime dataCriacao, LocalDateTime dataInicio, LocalDateTime dataFim, boolean tabelaAtiva, List<CategoriaConsumidor> categorias) {
+        return new TabelaTarifaria(id, nome, dataCriacao, dataInicio, dataFim, tabelaAtiva, categorias);
     }
 
     private void setNome(String nome) {
@@ -49,7 +60,7 @@ public class TabelaTarifaria {
     }
 
     private void setDataFim(LocalDateTime dataFim) {
-        if(dataFim == null || dataFim.isBefore(dataInicio)) {
+        if(dataFim == null || !dataFim.isAfter(dataInicio)) {
             throw new DomainException("Data final da Tarefa Tarifaria deve ser maior que data inicial");
         }
         this.dataFim = dataFim;
@@ -64,7 +75,7 @@ public class TabelaTarifaria {
             throw new DomainException("Categoria consumidor não pode ser nula.");
         }
         categorias.forEach(c -> {
-                    if(c.tipoConsumidor.equals(categoriaConsumidor.tipoConsumidor)){
+                    if(c.getTipoConsumidor().equals(categoriaConsumidor.getTipoConsumidor())){
                         throw new DomainException("Categoria consumidor ja adicionada");
                     }
                 });

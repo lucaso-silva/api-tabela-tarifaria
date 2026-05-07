@@ -11,7 +11,6 @@ import java.util.List;
 @AllArgsConstructor
 @NoArgsConstructor
 @Getter
-@Setter
 @Builder
 @Table(name = "tabelas_tarifarias")
 public class TabelaTarifariaJPA {
@@ -35,6 +34,7 @@ public class TabelaTarifariaJPA {
     @Column(name = "ativa", nullable = false)
     private boolean tabelaAtiva;
 
+    @Setter
     @OneToMany(
             mappedBy = "tabelaTarifaria",
             cascade = CascadeType.ALL,

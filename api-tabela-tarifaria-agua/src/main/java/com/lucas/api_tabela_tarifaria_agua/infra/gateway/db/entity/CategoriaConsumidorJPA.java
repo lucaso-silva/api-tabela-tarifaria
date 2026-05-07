@@ -10,7 +10,6 @@ import java.util.List;
 @AllArgsConstructor
 @NoArgsConstructor
 @Getter
-@Setter
 @Builder
 @Table(name = "categorias")
 public class CategoriaConsumidorJPA {
@@ -22,6 +21,7 @@ public class CategoriaConsumidorJPA {
     @Enumerated(EnumType.STRING)
     private TipoConsumidor tipoConsumidor;
 
+    @Setter
     @OneToMany(
             mappedBy = "categoriaConsumidor",
             cascade = CascadeType.ALL,
