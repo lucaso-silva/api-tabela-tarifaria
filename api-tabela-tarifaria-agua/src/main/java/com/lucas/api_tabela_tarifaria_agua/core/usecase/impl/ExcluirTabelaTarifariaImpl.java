@@ -1,6 +1,6 @@
 package com.lucas.api_tabela_tarifaria_agua.core.usecase.impl;
 
-import com.lucas.api_tabela_tarifaria_agua.core.exception.TabelaTarifariaNotFoundException;
+import com.lucas.api_tabela_tarifaria_agua.core.exception.NotFoundException;
 import com.lucas.api_tabela_tarifaria_agua.core.gateway.TabelaTarifariaGateway;
 import com.lucas.api_tabela_tarifaria_agua.core.usecase.ExcluirTabelaTarifaria;
 import lombok.AllArgsConstructor;
@@ -16,7 +16,7 @@ public class ExcluirTabelaTarifariaImpl implements ExcluirTabelaTarifaria {
     @Override
     public void deleteById(Long id) {
         var tabela =  tabelaTarifariaGateway.findById(id)
-                .orElseThrow(()-> new TabelaTarifariaNotFoundException("Tabela tarifária com id '%s' não encontrada".formatted(id)));
+                .orElseThrow(()-> new NotFoundException("Tabela tarifária com id '%s' não encontrada".formatted(id)));
 
         tabela.desativar();
         tabelaTarifariaGateway.save(tabela);

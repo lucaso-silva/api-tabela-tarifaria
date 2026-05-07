@@ -1,0 +1,316 @@
+{
+  "info": {
+    "_postman_id": "13b47521-bea2-42b6-9c9d-f129d3f8bc9f",
+    "name": "api-tabela-tarifaria",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "39440665"
+  },
+  "item": [
+    {
+      "name": "tabelas",
+      "item": [
+        {
+          "name": "sucesso",
+          "item": [
+            {
+              "name": "POST cria tabela tarifaria I",
+              "request": {
+                "auth": {
+                  "type": "noauth"
+                },
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"nome\": \"Tabela Tarifaria TEST 1\",\r\n  \"dataInicio\": \"2026-01-01T00:00:00\",\r\n  \"dataFim\": \"2026-05-31T23:59:59\",\r\n  \"categorias\": [\r\n    {\r\n      \"tipoConsumidor\": \"PARTICULAR\",\r\n      \"faixasConsumo\": [\r\n        {\r\n          \"faixaInicio\": 0,\r\n          \"faixaFim\": 10,\r\n          \"valor\": 0.80\r\n        },\r\n        {\r\n          \"faixaInicio\": 11,\r\n          \"faixaFim\": 20,\r\n          \"valor\": 1.50\r\n        },\r\n        {\r\n          \"faixaInicio\": 21,\r\n          \"faixaFim\": 30,\r\n          \"valor\": 2.20\r\n        },\r\n        {\r\n          \"faixaInicio\": 31,\r\n          \"faixaFim\": null,\r\n          \"valor\": 3.10\r\n        }\r\n      ]\r\n    },\r\n    {\r\n      \"tipoConsumidor\": \"COMERCIAL\",\r\n      \"faixasConsumo\": [\r\n        {\r\n          \"faixaInicio\": 0,\r\n          \"faixaFim\": 10,\r\n          \"valor\": 0.95\r\n        },\r\n        {\r\n          \"faixaInicio\": 11,\r\n          \"faixaFim\": 20,\r\n          \"valor\": 1.85\r\n        },\r\n        {\r\n          \"faixaInicio\": 21,\r\n          \"faixaFim\": 30,\r\n          \"valor\": 2.75\r\n        },\r\n        {\r\n          \"faixaInicio\": 31,\r\n          \"faixaFim\": null,\r\n          \"valor\": 3.90\r\n        }\r\n      ]\r\n    },\r\n    {\r\n      \"tipoConsumidor\": \"INDUSTRIAL\",\r\n      \"faixasConsumo\": [\r\n        {\r\n          \"faixaInicio\": 0,\r\n          \"faixaFim\": 10,\r\n          \"valor\": 0.95\r\n        },\r\n        {\r\n          \"faixaInicio\": 11,\r\n          \"faixaFim\": 20,\r\n          \"valor\": 1.15\r\n        },\r\n        {\r\n          \"faixaInicio\": 21,\r\n          \"faixaFim\": 30,\r\n          \"valor\": 2.25\r\n        },\r\n        {\r\n          \"faixaInicio\": 31,\r\n          \"faixaFim\": null,\r\n          \"valor\": 3.30\r\n        }\r\n      ]\r\n    },\r\n    {\r\n      \"tipoConsumidor\": \"PUBLICO\",\r\n      \"faixasConsumo\": [\r\n        {\r\n          \"faixaInicio\": 0,\r\n          \"faixaFim\": 10,\r\n          \"valor\": 0.70\r\n        },\r\n        {\r\n          \"faixaInicio\": 11,\r\n          \"faixaFim\": 20,\r\n          \"valor\": 1.30\r\n        },\r\n        {\r\n          \"faixaInicio\": 21,\r\n          \"faixaFim\": 30,\r\n          \"valor\": 2.00\r\n        },\r\n        {\r\n          \"faixaInicio\": 31,\r\n          \"faixaFim\": null,\r\n          \"valor\": 2.80\r\n        }\r\n      ]\r\n    }\r\n  ]\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://localhost:8080/api/tabelas-tarifarias",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "8080",
+                  "path": [
+                    "api",
+                    "tabelas-tarifarias"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "POST cria tabela tarifaria II",
+              "request": {
+                "auth": {
+                  "type": "noauth"
+                },
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"nome\": \"Tabela Tarifaria TEST II\",\r\n  \"dataInicio\": \"2026-05-01T00:00:00\",\r\n  \"dataFim\": \"2026-12-31T23:59:59\",\r\n  \"categorias\": [\r\n    {\r\n      \"tipoConsumidor\": \"PARTICULAR\",\r\n      \"faixasConsumo\": [\r\n        {\r\n          \"faixaInicio\": 0,\r\n          \"faixaFim\": 10,\r\n          \"valor\": 0.80\r\n        },\r\n        {\r\n          \"faixaInicio\": 11,\r\n          \"faixaFim\": 20,\r\n          \"valor\": 1.50\r\n        },\r\n        {\r\n          \"faixaInicio\": 21,\r\n          \"faixaFim\": 30,\r\n          \"valor\": 2.20\r\n        },\r\n        {\r\n          \"faixaInicio\": 31,\r\n          \"faixaFim\": null,\r\n          \"valor\": 3.10\r\n        }\r\n      ]\r\n    },\r\n    {\r\n      \"tipoConsumidor\": \"COMERCIAL\",\r\n      \"faixasConsumo\": [\r\n        {\r\n          \"faixaInicio\": 0,\r\n          \"faixaFim\": 10,\r\n          \"valor\": 0.95\r\n        },\r\n        {\r\n          \"faixaInicio\": 11,\r\n          \"faixaFim\": 20,\r\n          \"valor\": 1.85\r\n        },\r\n        {\r\n          \"faixaInicio\": 21,\r\n          \"faixaFim\": 30,\r\n          \"valor\": 2.75\r\n        },\r\n        {\r\n          \"faixaInicio\": 31,\r\n          \"faixaFim\": null,\r\n          \"valor\": 3.90\r\n        }\r\n      ]\r\n    },\r\n    {\r\n      \"tipoConsumidor\": \"INDUSTRIAL\",\r\n      \"faixasConsumo\": [\r\n        {\r\n          \"faixaInicio\": 0,\r\n          \"faixaFim\": 10,\r\n          \"valor\": 0.95\r\n        },\r\n        {\r\n          \"faixaInicio\": 11,\r\n          \"faixaFim\": 20,\r\n          \"valor\": 1.15\r\n        },\r\n        {\r\n          \"faixaInicio\": 21,\r\n          \"faixaFim\": 30,\r\n          \"valor\": 2.25\r\n        },\r\n        {\r\n          \"faixaInicio\": 31,\r\n          \"faixaFim\": null,\r\n          \"valor\": 3.30\r\n        }\r\n      ]\r\n    },\r\n    {\r\n      \"tipoConsumidor\": \"PUBLICO\",\r\n      \"faixasConsumo\": [\r\n        {\r\n          \"faixaInicio\": 0,\r\n          \"faixaFim\": 10,\r\n          \"valor\": 0.70\r\n        },\r\n        {\r\n          \"faixaInicio\": 11,\r\n          \"faixaFim\": 20,\r\n          \"valor\": 1.30\r\n        },\r\n        {\r\n          \"faixaInicio\": 21,\r\n          \"faixaFim\": 30,\r\n          \"valor\": 2.00\r\n        },\r\n        {\r\n          \"faixaInicio\": 31,\r\n          \"faixaFim\": null,\r\n          \"valor\": 2.80\r\n        }\r\n      ]\r\n    }\r\n  ]\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://localhost:8080/api/tabelas-tarifarias",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "8080",
+                  "path": [
+                    "api",
+                    "tabelas-tarifarias"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "GET listar tabelas",
+              "protocolProfileBehavior": {
+                "disableBodyPruning": true
+              },
+              "request": {
+                "auth": {
+                  "type": "noauth"
+                },
+                "method": "GET",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": ""
+                },
+                "url": {
+                  "raw": "http://localhost:8080/api/tabelas-tarifarias",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "8080",
+                  "path": [
+                    "api",
+                    "tabelas-tarifarias"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "DEL inativa tabela",
+              "request": {
+                "method": "DELETE",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"nome\": \"Tabela Com Faixa Inicial Invalida (inicio em 1)\",\r\n  \"dataInicio\": \"2026-01-01T00:00:00\",\r\n  \"dataFim\": \"2026-12-31T23:59:59\",\r\n  \"categorias\": [\r\n    {\r\n      \"tipoConsumidor\": \"PARTICULAR\",\r\n      \"faixasConsumo\": [\r\n        {\r\n          \"faixaInicio\": 1,\r\n          \"faixaFim\": 10,\r\n          \"valor\": 0.80\r\n        },\r\n        {\r\n          \"faixaInicio\": 11,\r\n          \"faixaFim\": 20,\r\n          \"valor\": 1.50\r\n        },\r\n        {\r\n          \"faixaInicio\": 21,\r\n          \"faixaFim\": 30,\r\n          \"valor\": 2.20\r\n        },\r\n        {\r\n          \"faixaInicio\": 31,\r\n          \"faixaFim\": null,\r\n          \"valor\": 3.10\r\n        }\r\n      ]\r\n    },\r\n    {\r\n      \"tipoConsumidor\": \"COMERCIAL\",\r\n      \"faixasConsumo\": [\r\n        {\r\n          \"faixaInicio\": 0,\r\n          \"faixaFim\": 10,\r\n          \"valor\": 0.95\r\n        },\r\n        {\r\n          \"faixaInicio\": 11,\r\n          \"faixaFim\": 20,\r\n          \"valor\": 1.85\r\n        },\r\n        {\r\n          \"faixaInicio\": 21,\r\n          \"faixaFim\": 30,\r\n          \"valor\": 2.75\r\n        },\r\n        {\r\n          \"faixaInicio\": 31,\r\n          \"faixaFim\": null,\r\n          \"valor\": 3.90\r\n        }\r\n      ]\r\n    },\r\n    {\r\n      \"tipoConsumidor\": \"INDUSTRIAL\",\r\n      \"faixasConsumo\": [\r\n        {\r\n          \"faixaInicio\": 0,\r\n          \"faixaFim\": 10,\r\n          \"valor\": 1.00\r\n        },\r\n        {\r\n          \"faixaInicio\": 11,\r\n          \"faixaFim\": 20,\r\n          \"valor\": 2.00\r\n        },\r\n        {\r\n          \"faixaInicio\": 21,\r\n          \"faixaFim\": 30,\r\n          \"valor\": 3.00\r\n        },\r\n        {\r\n          \"faixaInicio\": 31,\r\n          \"faixaFim\": null,\r\n          \"valor\": 4.00\r\n        }\r\n      ]\r\n    },\r\n    {\r\n      \"tipoConsumidor\": \"PUBLICO\",\r\n      \"faixasConsumo\": [\r\n        {\r\n          \"faixaInicio\": 0,\r\n          \"faixaFim\": 10,\r\n          \"valor\": 0.70\r\n        },\r\n        {\r\n          \"faixaInicio\": 11,\r\n          \"faixaFim\": 20,\r\n          \"valor\": 1.30\r\n        },\r\n        {\r\n          \"faixaInicio\": 21,\r\n          \"faixaFim\": 30,\r\n          \"valor\": 2.00\r\n        },\r\n        {\r\n          \"faixaInicio\": 31,\r\n          \"faixaFim\": null,\r\n          \"valor\": 2.80\r\n        }\r\n      ]\r\n    }\r\n  ]\r\n}"
+                },
+                "url": {
+                  "raw": "http://localhost:8080/api/tabelas-tarifarias/1",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "8080",
+                  "path": [
+                    "api",
+                    "tabelas-tarifarias",
+                    "1"
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "error",
+          "item": [
+            {
+              "name": "POST sobreposicao faixas",
+              "request": {
+                "auth": {
+                  "type": "noauth"
+                },
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"nome\": \"Tabela Com Sobreposicao\",\r\n  \"dataInicio\": \"2026-01-01T00:00:00\",\r\n  \"dataFim\": \"2026-12-31T23:59:59\",\r\n  \"categorias\": [\r\n    {\r\n      \"tipoConsumidor\": \"PARTICULAR\",\r\n      \"faixasConsumo\": [\r\n        {\r\n          \"faixaInicio\": 0,\r\n          \"faixaFim\": 10,\r\n          \"valor\": 0.80\r\n        },\r\n        {\r\n          \"faixaInicio\": 10,\r\n          \"faixaFim\": 20,\r\n          \"valor\": 1.50\r\n        },\r\n        {\r\n          \"faixaInicio\": 21,\r\n          \"faixaFim\": 30,\r\n          \"valor\": 2.20\r\n        },\r\n        {\r\n          \"faixaInicio\": 31,\r\n          \"faixaFim\": null,\r\n          \"valor\": 3.10\r\n        }\r\n      ]\r\n    },\r\n    {\r\n      \"tipoConsumidor\": \"COMERCIAL\",\r\n      \"faixasConsumo\": [\r\n        {\r\n          \"faixaInicio\": 0,\r\n          \"faixaFim\": 10,\r\n          \"valor\": 0.95\r\n        },\r\n        {\r\n          \"faixaInicio\": 11,\r\n          \"faixaFim\": 20,\r\n          \"valor\": 1.85\r\n        },\r\n        {\r\n          \"faixaInicio\": 21,\r\n          \"faixaFim\": 30,\r\n          \"valor\": 2.75\r\n        },\r\n        {\r\n          \"faixaInicio\": 31,\r\n          \"faixaFim\": null,\r\n          \"valor\": 3.90\r\n        }\r\n      ]\r\n    },\r\n    {\r\n      \"tipoConsumidor\": \"INDUSTRIAL\",\r\n      \"faixasConsumo\": [\r\n        {\r\n          \"faixaInicio\": 0,\r\n          \"faixaFim\": 10,\r\n          \"valor\": 1.00\r\n        },\r\n        {\r\n          \"faixaInicio\": 11,\r\n          \"faixaFim\": 20,\r\n          \"valor\": 2.00\r\n        },\r\n        {\r\n          \"faixaInicio\": 21,\r\n          \"faixaFim\": 30,\r\n          \"valor\": 3.00\r\n        },\r\n        {\r\n          \"faixaInicio\": 31,\r\n          \"faixaFim\": null,\r\n          \"valor\": 4.00\r\n        }\r\n      ]\r\n    },\r\n    {\r\n      \"tipoConsumidor\": \"PUBLICO\",\r\n      \"faixasConsumo\": [\r\n        {\r\n          \"faixaInicio\": 0,\r\n          \"faixaFim\": 10,\r\n          \"valor\": 0.70\r\n        },\r\n        {\r\n          \"faixaInicio\": 11,\r\n          \"faixaFim\": 20,\r\n          \"valor\": 1.30\r\n        },\r\n        {\r\n          \"faixaInicio\": 21,\r\n          \"faixaFim\": 30,\r\n          \"valor\": 2.00\r\n        },\r\n        {\r\n          \"faixaInicio\": 31,\r\n          \"faixaFim\": null,\r\n          \"valor\": 2.80\r\n        }\r\n      ]\r\n    }\r\n  ]\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://localhost:8080/api/tabelas-tarifarias",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "8080",
+                  "path": [
+                    "api",
+                    "tabelas-tarifarias"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "POST faixas nao consecutivas",
+              "request": {
+                "auth": {
+                  "type": "noauth"
+                },
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"nome\": \"Tabela Com Faixas Nao Consecutivas\",\r\n  \"dataInicio\": \"2026-01-01T00:00:00\",\r\n  \"dataFim\": \"2026-12-31T23:59:59\",\r\n  \"categorias\": [\r\n    {\r\n      \"tipoConsumidor\": \"PARTICULAR\",\r\n      \"faixasConsumo\": [\r\n        {\r\n          \"faixaInicio\": 0,\r\n          \"faixaFim\": 10,\r\n          \"valor\": 0.80\r\n        },\r\n        {\r\n          \"faixaInicio\": 12,\r\n          \"faixaFim\": 20,\r\n          \"valor\": 1.50\r\n        },\r\n        {\r\n          \"faixaInicio\": 21,\r\n          \"faixaFim\": 30,\r\n          \"valor\": 2.20\r\n        },\r\n        {\r\n          \"faixaInicio\": 31,\r\n          \"faixaFim\": null,\r\n          \"valor\": 3.10\r\n        }\r\n      ]\r\n    },\r\n    {\r\n      \"tipoConsumidor\": \"COMERCIAL\",\r\n      \"faixasConsumo\": [\r\n        {\r\n          \"faixaInicio\": 0,\r\n          \"faixaFim\": 10,\r\n          \"valor\": 0.95\r\n        },\r\n        {\r\n          \"faixaInicio\": 11,\r\n          \"faixaFim\": 20,\r\n          \"valor\": 1.85\r\n        },\r\n        {\r\n          \"faixaInicio\": 21,\r\n          \"faixaFim\": 30,\r\n          \"valor\": 2.75\r\n        },\r\n        {\r\n          \"faixaInicio\": 31,\r\n          \"faixaFim\": null,\r\n          \"valor\": 3.90\r\n        }\r\n      ]\r\n    },\r\n    {\r\n      \"tipoConsumidor\": \"INDUSTRIAL\",\r\n      \"faixasConsumo\": [\r\n        {\r\n          \"faixaInicio\": 0,\r\n          \"faixaFim\": 10,\r\n          \"valor\": 1.00\r\n        },\r\n        {\r\n          \"faixaInicio\": 11,\r\n          \"faixaFim\": 20,\r\n          \"valor\": 2.00\r\n        },\r\n        {\r\n          \"faixaInicio\": 21,\r\n          \"faixaFim\": 30,\r\n          \"valor\": 3.00\r\n        },\r\n        {\r\n          \"faixaInicio\": 31,\r\n          \"faixaFim\": null,\r\n          \"valor\": 4.00\r\n        }\r\n      ]\r\n    },\r\n    {\r\n      \"tipoConsumidor\": \"PUBLICO\",\r\n      \"faixasConsumo\": [\r\n        {\r\n          \"faixaInicio\": 0,\r\n          \"faixaFim\": 10,\r\n          \"valor\": 0.70\r\n        },\r\n        {\r\n          \"faixaInicio\": 11,\r\n          \"faixaFim\": 20,\r\n          \"valor\": 1.30\r\n        },\r\n        {\r\n          \"faixaInicio\": 21,\r\n          \"faixaFim\": 30,\r\n          \"valor\": 2.00\r\n        },\r\n        {\r\n          \"faixaInicio\": 31,\r\n          \"faixaFim\": null,\r\n          \"valor\": 2.80\r\n        }\r\n      ]\r\n    }\r\n  ]\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://localhost:8080/api/tabelas-tarifarias",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "8080",
+                  "path": [
+                    "api",
+                    "tabelas-tarifarias"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "POST faixa inicia em 1",
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"nome\": \"Tabela Com Faixa Inicial Invalida (inicio em 1)\",\r\n  \"dataInicio\": \"2026-01-01T00:00:00\",\r\n  \"dataFim\": \"2026-12-31T23:59:59\",\r\n  \"categorias\": [\r\n    {\r\n      \"tipoConsumidor\": \"PARTICULAR\",\r\n      \"faixasConsumo\": [\r\n        {\r\n          \"faixaInicio\": 1,\r\n          \"faixaFim\": 10,\r\n          \"valor\": 0.80\r\n        },\r\n        {\r\n          \"faixaInicio\": 11,\r\n          \"faixaFim\": 20,\r\n          \"valor\": 1.50\r\n        },\r\n        {\r\n          \"faixaInicio\": 21,\r\n          \"faixaFim\": 30,\r\n          \"valor\": 2.20\r\n        },\r\n        {\r\n          \"faixaInicio\": 31,\r\n          \"faixaFim\": null,\r\n          \"valor\": 3.10\r\n        }\r\n      ]\r\n    },\r\n    {\r\n      \"tipoConsumidor\": \"COMERCIAL\",\r\n      \"faixasConsumo\": [\r\n        {\r\n          \"faixaInicio\": 0,\r\n          \"faixaFim\": 10,\r\n          \"valor\": 0.95\r\n        },\r\n        {\r\n          \"faixaInicio\": 11,\r\n          \"faixaFim\": 20,\r\n          \"valor\": 1.85\r\n        },\r\n        {\r\n          \"faixaInicio\": 21,\r\n          \"faixaFim\": 30,\r\n          \"valor\": 2.75\r\n        },\r\n        {\r\n          \"faixaInicio\": 31,\r\n          \"faixaFim\": null,\r\n          \"valor\": 3.90\r\n        }\r\n      ]\r\n    },\r\n    {\r\n      \"tipoConsumidor\": \"INDUSTRIAL\",\r\n      \"faixasConsumo\": [\r\n        {\r\n          \"faixaInicio\": 0,\r\n          \"faixaFim\": 10,\r\n          \"valor\": 1.00\r\n        },\r\n        {\r\n          \"faixaInicio\": 11,\r\n          \"faixaFim\": 20,\r\n          \"valor\": 2.00\r\n        },\r\n        {\r\n          \"faixaInicio\": 21,\r\n          \"faixaFim\": 30,\r\n          \"valor\": 3.00\r\n        },\r\n        {\r\n          \"faixaInicio\": 31,\r\n          \"faixaFim\": null,\r\n          \"valor\": 4.00\r\n        }\r\n      ]\r\n    },\r\n    {\r\n      \"tipoConsumidor\": \"PUBLICO\",\r\n      \"faixasConsumo\": [\r\n        {\r\n          \"faixaInicio\": 0,\r\n          \"faixaFim\": 10,\r\n          \"valor\": 0.70\r\n        },\r\n        {\r\n          \"faixaInicio\": 11,\r\n          \"faixaFim\": 20,\r\n          \"valor\": 1.30\r\n        },\r\n        {\r\n          \"faixaInicio\": 21,\r\n          \"faixaFim\": 30,\r\n          \"valor\": 2.00\r\n        },\r\n        {\r\n          \"faixaInicio\": 31,\r\n          \"faixaFim\": null,\r\n          \"valor\": 2.80\r\n        }\r\n      ]\r\n    }\r\n  ]\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://localhost:8080/api/tabelas-tarifarias",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "8080",
+                  "path": [
+                    "api",
+                    "tabelas-tarifarias"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "DEL tabela ja inativa",
+              "request": {
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:8080/api/tabelas-tarifarias/1",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "8080",
+                  "path": [
+                    "api",
+                    "tabelas-tarifarias",
+                    "1"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "DEL tabela nao encontrada",
+              "request": {
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:8080/api/tabelas-tarifarias/999",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "8080",
+                  "path": [
+                    "api",
+                    "tabelas-tarifarias",
+                    "999"
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "calculo",
+      "item": [
+        {
+          "name": "POST calculo consumo",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"categoria\": \"INDUSTRIAL\",\r\n    \"consumo\": 18\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8080/api/calculos",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "calculos"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ]
+}

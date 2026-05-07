@@ -5,8 +5,7 @@ import com.lucas.api_tabela_tarifaria_agua.core.dto.CalculoInput;
 import com.lucas.api_tabela_tarifaria_agua.core.dto.CalculoOutput;
 import com.lucas.api_tabela_tarifaria_agua.core.dto.DetalhamentoPorFaixas;
 import com.lucas.api_tabela_tarifaria_agua.core.dto.FaixaOutput;
-import com.lucas.api_tabela_tarifaria_agua.core.exception.CategoriaConsumoNotFoundExeption;
-import com.lucas.api_tabela_tarifaria_agua.core.exception.TabelaTarifariaNotFoundException;
+import com.lucas.api_tabela_tarifaria_agua.core.exception.NotFoundException;
 import com.lucas.api_tabela_tarifaria_agua.core.gateway.TabelaTarifariaGateway;
 import com.lucas.api_tabela_tarifaria_agua.core.usecase.CalcularValorAPagar;
 import lombok.AllArgsConstructor;
@@ -27,12 +26,12 @@ public class CalcularValorAPagarImpl implements CalcularValorAPagar {
     @Override
     public CalculoOutput calcular(CalculoInput input) {
         var tabelaAtiva = tabelaTarifariaGateway.findActive()
-                .orElseThrow(() -> new TabelaTarifariaNotFoundException("Nenhuma Tabela Tarifaria ativa encontrada"));
+                .orElseThrow(() -> new NotFoundException("Nenhuma Tabela Tarifaria ativa encontrada"));
 
         var categoria = tabelaAtiva.getCategorias().stream()
                 .filter(c -> c.getTipoConsumidor().equals(input.categoria()))
                 .findFirst()
-                .orElseThrow(() -> new CategoriaConsumoNotFoundExeption("Categoria de consumo nao encontrada"));
+                .orElseThrow(() -> new NotFoundException("Categoria de consumo nao encontrada"));
 
         var faixas = categoria.getFaixasConsumo().stream()
                 .sorted(Comparator.comparing(FaixaConsumo::getFaixaInicio))
