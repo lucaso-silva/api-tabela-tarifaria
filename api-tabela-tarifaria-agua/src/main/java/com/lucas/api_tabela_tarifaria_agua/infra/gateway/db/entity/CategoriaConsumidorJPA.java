@@ -4,7 +4,7 @@ import com.lucas.api_tabela_tarifaria_agua.core.domain.TipoConsumidor;
 import jakarta.persistence.*;
 import lombok.*;
 
-import java.util.List;
+import java.util.Set;
 
 @Entity
 @AllArgsConstructor
@@ -12,6 +12,7 @@ import java.util.List;
 @Getter
 @Builder
 @Table(name = "categorias")
+@EqualsAndHashCode(of = "id")
 public class CategoriaConsumidorJPA {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -27,7 +28,7 @@ public class CategoriaConsumidorJPA {
             cascade = CascadeType.ALL,
             orphanRemoval = true,
             fetch = FetchType.LAZY)
-    private List<FaixaConsumoJPA> faixasConsumo;
+    private Set<FaixaConsumoJPA> faixasConsumo;
 
     @ManyToOne
     @JoinColumn(name = "id_tabela_tarifaria", nullable = false)

@@ -1,8 +1,10 @@
 package com.lucas.api_tabela_tarifaria_agua.core.dto;
 
+import com.lucas.api_tabela_tarifaria_agua.core.domain.CategoriaConsumidor;
 import com.lucas.api_tabela_tarifaria_agua.core.domain.TabelaTarifaria;
 
 import java.time.LocalDateTime;
+import java.util.Comparator;
 import java.util.List;
 
 public record TabelaTarifariaOutput(Long id,
@@ -18,6 +20,7 @@ public record TabelaTarifariaOutput(Long id,
                 tabelaTarifaria.getDataFim(),
                 tabelaTarifaria.isTabelaAtiva(),
                 tabelaTarifaria.getCategorias().stream()
+                        .sorted(Comparator.comparing(CategoriaConsumidor::getTipoConsumidor))
                         .map(CategoriaDto::from)
                         .toList());
     }

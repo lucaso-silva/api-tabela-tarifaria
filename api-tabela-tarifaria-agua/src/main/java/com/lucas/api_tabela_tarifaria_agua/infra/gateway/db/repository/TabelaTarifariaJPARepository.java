@@ -11,12 +11,14 @@ public interface TabelaTarifariaJPARepository extends JpaRepository<TabelaTarifa
 
     @Override
     @EntityGraph(attributePaths = {
-            "categorias"
+            "categorias",
+            "categorias.faixasConsumo"
     })
     List<TabelaTarifariaJPA> findAll();
 
     @EntityGraph(attributePaths = {
-            "categorias"
+            "categorias",
+            "categorias.faixasConsumo"
     })
     Optional<TabelaTarifariaJPA> findFirstByTabelaAtivaTrueOrderByDataInicioDesc();
 }
