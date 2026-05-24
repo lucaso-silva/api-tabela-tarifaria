@@ -26,7 +26,7 @@ public class CategoriaConsumidorJPA {
             mappedBy = "categoriaConsumidor",
             cascade = CascadeType.ALL,
             orphanRemoval = true,
-            fetch = FetchType.EAGER)
+            fetch = FetchType.LAZY)
     private List<FaixaConsumoJPA> faixasConsumo;
 
     @ManyToOne

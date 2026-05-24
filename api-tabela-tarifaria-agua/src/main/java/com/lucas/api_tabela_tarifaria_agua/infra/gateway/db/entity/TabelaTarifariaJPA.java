@@ -39,7 +39,7 @@ public class TabelaTarifariaJPA {
             mappedBy = "tabelaTarifaria",
             cascade = CascadeType.ALL,
             orphanRemoval = true,
-            fetch = FetchType.EAGER)
+            fetch = FetchType.LAZY)
     private List<CategoriaConsumidorJPA> categorias;
 
 }
