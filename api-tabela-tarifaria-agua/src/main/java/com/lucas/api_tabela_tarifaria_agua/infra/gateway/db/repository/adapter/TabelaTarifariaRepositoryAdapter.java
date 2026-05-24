@@ -5,6 +5,7 @@ import com.lucas.api_tabela_tarifaria_agua.core.gateway.TabelaTarifariaGateway;
 import com.lucas.api_tabela_tarifaria_agua.infra.gateway.db.mapper.TabelaTarifariaMapper;
 import com.lucas.api_tabela_tarifaria_agua.infra.gateway.db.repository.TabelaTarifariaJPARepository;
 import lombok.AllArgsConstructor;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Repository;
 
 import java.util.List;
@@ -24,8 +25,8 @@ public class TabelaTarifariaRepositoryAdapter implements TabelaTarifariaGateway 
     }
 
     @Override
-    public List<TabelaTarifaria> listAll() {
-        return tabelaTarifariaRepository.findAll().stream()
+    public List<TabelaTarifaria> listAll(Pageable pageable) {
+        return tabelaTarifariaRepository.findAll(pageable).stream()
                 .map(mapper::toDomain)
                 .toList();
     }
