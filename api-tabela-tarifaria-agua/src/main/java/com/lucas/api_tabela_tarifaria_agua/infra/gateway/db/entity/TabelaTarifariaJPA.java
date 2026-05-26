@@ -5,7 +5,7 @@ import lombok.*;
 import org.hibernate.annotations.CreationTimestamp;
 
 import java.time.LocalDateTime;
-import java.util.List;
+import java.util.Set;
 
 @Entity
 @AllArgsConstructor
@@ -13,6 +13,7 @@ import java.util.List;
 @Getter
 @Builder
 @Table(name = "tabelas_tarifarias")
+@EqualsAndHashCode(of = "id")
 public class TabelaTarifariaJPA {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -39,7 +40,7 @@ public class TabelaTarifariaJPA {
             mappedBy = "tabelaTarifaria",
             cascade = CascadeType.ALL,
             orphanRemoval = true,
-            fetch = FetchType.EAGER)
-    private List<CategoriaConsumidorJPA> categorias;
+            fetch = FetchType.LAZY)
+    private Set<CategoriaConsumidorJPA> categorias;
 
 }

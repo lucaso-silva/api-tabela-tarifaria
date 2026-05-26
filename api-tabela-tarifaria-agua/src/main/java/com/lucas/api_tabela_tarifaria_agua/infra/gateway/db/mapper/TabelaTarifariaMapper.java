@@ -8,6 +8,8 @@ import com.lucas.api_tabela_tarifaria_agua.infra.gateway.db.entity.FaixaConsumoJ
 import com.lucas.api_tabela_tarifaria_agua.infra.gateway.db.entity.TabelaTarifariaJPA;
 import org.springframework.stereotype.Component;
 
+import java.util.stream.Collectors;
+
 @Component
 public class TabelaTarifariaMapper {
     public TabelaTarifariaJPA toEntity(TabelaTarifaria tabelaTarifaria) {
@@ -22,7 +24,7 @@ public class TabelaTarifariaMapper {
 
         var categorias = tabelaTarifaria.getCategorias().stream()
                 .map(categoria -> toEntity(categoria,tabelaEntity))
-                .toList();
+                .collect(Collectors.toSet());
 
         tabelaEntity.setCategorias(categorias);
 
@@ -38,7 +40,7 @@ public class TabelaTarifariaMapper {
 
         var faixas = categoriaConsumidor.getFaixasConsumo().stream()
                 .map(faixa -> toEntity(faixa, categoriaEntity))
-                .toList();
+                .collect(Collectors.toSet());
 
         categoriaEntity.setFaixasConsumo(faixas);
 

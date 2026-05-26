@@ -11,6 +11,7 @@ import java.math.BigDecimal;
 @Getter
 @Builder
 @Table(name = "faixas_consumo")
+@EqualsAndHashCode(of = "id")
 public class FaixaConsumoJPA {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
